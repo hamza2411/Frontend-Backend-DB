@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>My App</title><script src="/config.js"></script></head>
+<body>
+  <h1 id="title"></h1>
+  <pre id="out">Loading...</pre>
+  <script>
+    document.getElementById('title').textContent = window.APP_CONFIG.APP_NAME;
+    fetch(window.APP_CONFIG.API_URL + '/health')
+      .then(r => r.json())
+      .then(d => document.getElementById('out').textContent = JSON.stringify(d, null, 2))
+      .catch(e => document.getElementById('out').textContent = 'API error: ' + e);
+  </script>
+</body>
+</html>
